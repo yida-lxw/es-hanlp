@@ -28,9 +28,9 @@ public class HTTPSegTokenizerFactory extends AbstractTokenizerFactory {
     private Environment environment;
     public HTTPSegTokenizerFactory(IndexSettings indexSettings,
                                    Environment environment,
-                                   String ignored,
+                                   String tokenizerName,
                                    Settings settings){
-        super(indexSettings,ignored,settings);
+        super(indexSettings, settings, tokenizerName);
         this.environment = environment;
         Configuration configuration = DefaultConfig.getInstance(this.environment);
         this.outputSingleToken = getConfigBooleanValue(settings, "enable_output_single_token", configuration.isOutputSingleToken());
@@ -46,14 +46,14 @@ public class HTTPSegTokenizerFactory extends AbstractTokenizerFactory {
     }
 
     public static HTTPSegTokenizerFactory getHTTPSegTokenizerFactory(IndexSettings indexSettings, Environment env,
-                                                                       String name, Settings settings) {
-        HTTPSegTokenizerFactory tokenizerFactory = new HTTPSegTokenizerFactory(indexSettings, env, name, settings);
+                                                                     String tokenizerName, Settings settings) {
+        HTTPSegTokenizerFactory tokenizerFactory = new HTTPSegTokenizerFactory(indexSettings, env, tokenizerName, settings);
         return tokenizerFactory;
     }
 
     public static HTTPSegTokenizerFactory getHTTPSegTokenizerWithSingleTokenFactory(IndexSettings indexSettings, Environment env,
-                                                                     String name, Settings settings) {
-        HTTPSegTokenizerFactory tokenizerFactory = new HTTPSegTokenizerFactory(indexSettings, env, name, settings).setOutputSingleToken(true);
+                                                                                    String tokenizerName, Settings settings) {
+        HTTPSegTokenizerFactory tokenizerFactory = new HTTPSegTokenizerFactory(indexSettings, env, tokenizerName, settings).setOutputSingleToken(true);
         return tokenizerFactory;
     }
 

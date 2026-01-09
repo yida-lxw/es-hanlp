@@ -1,15 +1,12 @@
 package org.elasticsearch.httpseg.plugin.config;
 
-import org.elasticsearch.common.settings.Settings;
 import org.elasticsearch.env.Environment;
 import org.elasticsearch.httpseg.plugin.utils.PropertiesUtils;
 import org.elasticsearch.httpseg.plugin.utils.StringUtils;
 
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
-import java.util.Properties;
 
 public class DefaultConfig implements Configuration {
     private static final String CORE_CONFIG_PATH = "config/core-config.properties";
@@ -37,12 +34,24 @@ public class DefaultConfig implements Configuration {
         this.enableOutputSingleToken();
     }
 
+    private DefaultConfig(String coreConfigFilePath) {
+        loadCoreConfig(coreConfigFilePath);
+
+        this.setHanLPServerURL();
+        this.enableLogDebug();
+        this.enableOutputSingleToken();
+    }
+
     public static Configuration getInstance() {
         return DefaultConfig.getInstance((Environment)null);
     }
 
     public static Configuration getInstance(Environment environment) {
         return new DefaultConfig(environment);
+    }
+
+    public static Configuration getInstance(String coreConfigFilePath) {
+        return new DefaultConfig(coreConfigFilePath);
     }
 
 
@@ -53,12 +62,16 @@ public class DefaultConfig implements Configuration {
     private void loadCoreConfig(Environment environment) {
         String coreConfigFilePath = CORE_CONFIG_PATH;
         if(null != environment) {
-            Path configPath = environment.pluginsFile().resolve("es-hanlp/config/core-config.properties");
+            Path configPath = environment.pluginsDir().resolve("es-hanlp/config/core-config.properties");
             if (Files.exists(configPath) && Files.isRegularFile(configPath)) {
                 coreConfigFilePath = configPath.toAbsolutePath().toString();
                 coreConfigFilePath = StringUtils.replaceBackSlash(coreConfigFilePath);
             }
         }
+        this.configMap = PropertiesUtils.loadProperties(coreConfigFilePath);
+    }
+
+    private void loadCoreConfig(String coreConfigFilePath) {
         this.configMap = PropertiesUtils.loadProperties(coreConfigFilePath);
     }
 

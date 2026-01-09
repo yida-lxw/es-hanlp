@@ -25,3 +25,4 @@ logs/
 .run/
 
 releases/
+/.vscode/settings.json

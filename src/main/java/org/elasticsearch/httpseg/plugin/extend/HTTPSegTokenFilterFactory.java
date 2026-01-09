@@ -14,7 +14,7 @@ public class HTTPSegTokenFilterFactory extends AbstractTokenFilterFactory {
                                      Environment environment,
                                      String name,
                                      Settings settings) {
-        super(indexSettings,name,settings);
+        super(name);
     }
 
     @Override

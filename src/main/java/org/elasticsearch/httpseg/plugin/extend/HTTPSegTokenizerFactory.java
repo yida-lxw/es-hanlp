@@ -13,6 +13,7 @@ import org.elasticsearch.index.analysis.AbstractTokenizerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+
 public class HTTPSegTokenizerFactory extends AbstractTokenizerFactory {
     private static final Logger logger = LoggerFactory.getLogger(HTTPSegTokenizerFactory.class);
 
@@ -25,14 +26,12 @@ public class HTTPSegTokenizerFactory extends AbstractTokenizerFactory {
     /**HanLP Server请求链接*/
     private String hanlpServerUrl;
 
-    private Environment environment;
-    public HTTPSegTokenizerFactory(IndexSettings indexSettings,
-                                   Environment environment,
-                                   String tokenizerName,
-                                   Settings settings){
-        super(indexSettings, settings, tokenizerName);
-        this.environment = environment;
-        Configuration configuration = DefaultConfig.getInstance(this.environment);
+    private String tokenizerName;
+
+    public HTTPSegTokenizerFactory(IndexSettings indexSettings, Environment environment, String tokenizerName, Settings settings) {
+        super(tokenizerName);
+        this.tokenizerName = tokenizerName;
+        Configuration configuration = DefaultConfig.getInstance(environment);
         this.outputSingleToken = getConfigBooleanValue(settings, "enable_output_single_token", configuration.isOutputSingleToken());
         this.logDebug = getConfigBooleanValue(settings, "enable_log_debug", configuration.isLogDebug());
         this.hanlpServerUrl = configuration.getHanLPServerURL();
@@ -68,5 +67,10 @@ public class HTTPSegTokenizerFactory extends AbstractTokenizerFactory {
             return defaultValue;
         }
         return settings.getAsBoolean(key, defaultValue);
+    }
+
+    @Override
+    public String name() {
+        return this.tokenizerName;
     }
 }

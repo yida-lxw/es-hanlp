@@ -18,13 +18,16 @@ import org.slf4j.LoggerFactory;
 public class HTTPSegAnalyzerProvider extends AbstractIndexAnalyzerProvider<HTTPSegAnalyzer> {
     private static final Logger logger = LoggerFactory.getLogger(HTTPSegAnalyzerProvider.class);
 
+    private String tokenizerName;
+
     private final HTTPSegAnalyzer httpSegAnalyzer;
 
     public HTTPSegAnalyzerProvider(IndexSettings indexSettings,
                                    Environment environment,
-                                   String name,
+                                   String tokenizerName,
                                    Settings settings) {
-        super(indexSettings,name,settings);
+        super(tokenizerName);
+        this.tokenizerName = tokenizerName;
         Configuration configuration = DefaultConfig.getInstance(environment);
         boolean enableOutputSingleTokenValue = getConfigBooleanValue(settings, "enable_output_single_token", configuration.isOutputSingleToken());
         boolean enableLogDebugValue = getConfigBooleanValue(settings, "enable_log_debug", configuration.isLogDebug());
